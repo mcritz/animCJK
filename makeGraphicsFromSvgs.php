@@ -112,13 +112,15 @@ function makeGraphics($dir,$target,$version)
 				$k++;
 				echo $k.": ".unichr($dec)." ".$f."\n";
 				$n=0;
+				$strokeNumbers=array();
 				while (($line=fgets($handle))!==false)
 				{
-					$r='#<path[^>]+id="z[0-9]+d[0-9]+[a-z]?"[^>]+d="([^"]+)"[^>]+>#';
+					$r='#<path[^>]+id="z[0-9]+d([0-9]+)[a-z]?"[^>]+d="([^"]+)"[^>]+>#';
 					if (preg_match($r,$line,$m))
 					{
 						if ($n) $s.=",";
-						$m2=$m[1];
+						$strokeNumbers[]=intval($m[1]);
+						$m2=$m[2];
 						// replace , by space
 						$m2=preg_replace("/,/"," ",$m2);
 						// add space before -
@@ -181,7 +183,11 @@ function makeGraphics($dir,$target,$version)
 						$n++;
 					}
 				}
-				$s.=']}';
+				$s.=']';
+				// when a stroke is split in several parts (see あ), tell which stroke each part belongs to
+				if (count(array_unique($strokeNumbers))<count($strokeNumbers))
+					$s.=',"strokeNumbers":['.implode(",",$strokeNumbers).']';
+				$s.='}';
 				//echo $s."<br>\n";
 				file_put_contents($target,$s.PHP_EOL,FILE_APPEND|LOCK_EX);
 				echo " n=".$n."<br>\n";

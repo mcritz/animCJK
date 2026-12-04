@@ -216,6 +216,8 @@ If several characters are inserted in the same page (for instance if one want to
 
 Note: some Kana (those which have a stroke overlapping on itself as あ, ぬ etc.) are special. The stroke which overlaps is split in several parts. So automatic procedures on these characters require some specific codes.
 
+In graphicsJaKana.txt, the lines of these characters have a "strokeNumbers" array that tells which stroke each part belongs to. For instance, [1,2,3,3] for あ means 3 strokes, the last one being split in 2 parts. This array was added to 25 characters on 2026-12-03 in the https://github.com/mcritz/animCJK fork; strokes and medians are unchanged.
+
 Note: some characters have special versions stored in folders that have the "Special" suffix. These versions have some strokes split in several parts in order to be able to show the radical of characters like 由, 甲, etc. See "Radical" sample to see how it works. If you don't intend to show the radical of characters in a different color when drawing a character, you don't need to use these special versions.
 
 ## Decomposition system
