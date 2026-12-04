@@ -1,3 +1,7 @@
+# About this fork
+
+This (likely unmaintained) fork of parsimony's [animCJK](https://github.com/parsimonhi/animCJK) exists to add proper stroke order to Japanese Kana. I would contribute this to animCJK, but the user has disabled the ability to create PRs
+
 # AnimCJK
 
 ![nichi](images/日-jred.png)![zhong](images/中-jred.png)
